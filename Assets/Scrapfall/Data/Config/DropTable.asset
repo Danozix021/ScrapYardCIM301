@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f12bd5baa8f44074c8a3f58e2a3338c6, type: 3}
+  m_Name: DropTable
+  m_EditorClassIdentifier: Assembly-CSharp::Scrapfall.Data.DropTable
+  rarityWeights:
+  - rarity: {fileID: 11400000, guid: 2a59c94b71f05b84f95c5e9c42ef8f05, type: 2}
+    weight: 60
+  - rarity: {fileID: 11400000, guid: 99be8a7824d6e2244bacbc0cab2b7934, type: 2}
+    weight: 30
+  - rarity: {fileID: 11400000, guid: 0c4b6650386c52e48b3fef7afc272dce, type: 2}
+    weight: 9
+  - rarity: {fileID: 11400000, guid: e009dadc26f348f469346ba04b1a6b0d, type: 2}
+    weight: 1
+  items:
+  - {fileID: 11400000, guid: 7a7bc1ef379c4f24ea931ad72e48cce1, type: 2}
+  - {fileID: 11400000, guid: 5e8431b2aca8b514994ed630a8fd7a19, type: 2}
+  - {fileID: 11400000, guid: 3d01f82d1888ded4eb9df2707e5bc224, type: 2}
+  - {fileID: 11400000, guid: 507df367c8fc6b84fa43b4681cb4c0d9, type: 2}
+  - {fileID: 11400000, guid: d65767a4475e9d6419133bfa44a437f5, type: 2}
+  - {fileID: 11400000, guid: eb57daffadefd324a9f4f37becb66252, type: 2}
+  - {fileID: 11400000, guid: f4a32cb201c3f53429a9cdd9a06f5a47, type: 2}
+  - {fileID: 11400000, guid: a1fbd961275150241842db94c76b4438, type: 2}
+  - {fileID: 11400000, guid: 2f7bc15a5c8ab0b4799fb1240176d05c, type: 2}
+  - {fileID: 11400000, guid: 0b7bd78343f665547a2f295c1cb8afe8, type: 2}
+  usePity: 0
+  epicPityRarity: {fileID: 11400000, guid: 0c4b6650386c52e48b3fef7afc272dce, type: 2}
+  epicPityThreshold: 10
+  legendaryPityRarity: {fileID: 11400000, guid: e009dadc26f348f469346ba04b1a6b0d, type: 2}
+  legendaryPityThreshold: 40

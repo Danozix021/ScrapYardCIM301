@@ -1,0 +1,21 @@
+Rarity,Count,Expected Count,Actual %,Target %,Difference %
+Common,593,600.00,59.30,60.00,-0.70
+Rare,283,270.00,28.30,27.00,1.30
+Epic,90,100.00,9.00,10.00,-1.00
+Legendary,34,30.00,3.40,3.00,0.40
+Total,1000,1000,100.00,100.00,0.00
+
+Item,Rarity,Count,Expected Count,Actual %,Target %,Difference %
+Fire Rate Up,Common,145,150.00,14.50,15.00,-0.50
+Move Speed Up,Common,144,150.00,14.40,15.00,-0.60
+Damage Up,Common,166,150.00,16.60,15.00,1.60
+Scrap Magnet,Common,138,150.00,13.80,15.00,-1.20
+Extra Life,Rare,95,90.00,9.50,9.00,0.50
+Shield,Rare,106,90.00,10.60,9.00,1.60
+Double Shot,Rare,82,90.00,8.20,9.00,-0.80
+Piercing Bullets,Epic,50,50.00,5.00,5.00,0.00
+Spread Shot,Epic,40,50.00,4.00,5.00,-1.00
+Orbiting Drone,Legendary,34,30.00,3.40,3.00,0.40
+
+Rolls,1000
+Seed,1881571783
