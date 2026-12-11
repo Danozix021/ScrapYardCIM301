@@ -4,12 +4,7 @@ using UnityEngine;
 
 namespace Scrapfall.EditorTools
 {
-    /// <summary>
-    /// Custom Inspector for DropTable assets.
-    /// It draws the normal Inspector, plus a box at the top showing the total %
-    /// and a yellow warning for every setup problem (e.g. rates not adding to 100%).
-    /// This file is in a folder called "Editor", so Unity never includes it in a build.
-    /// </summary>
+    // Shows the total % and setup warnings at the top of DropTable assets.
     [CustomEditor(typeof(DropTable))]
     public class DropTableEditor : UnityEditor.Editor
     {

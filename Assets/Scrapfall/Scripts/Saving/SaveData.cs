@@ -3,12 +3,7 @@ using System.Collections.Generic;
 
 namespace Scrapfall.Saving
 {
-    /// <summary>
-    /// Exactly what goes into the save file, as plain data.
-    /// [Serializable] + public fields = Unity's JsonUtility can turn it into JSON text and back.
-    /// Items are saved by their Item Id (text), not by the asset itself,
-    /// because a file on disk can't hold a reference to a Unity asset.
-    /// </summary>
+    // What goes in the save file. Items are saved by their Item Id.
     [Serializable]
     public class SaveData
     {
@@ -25,7 +20,6 @@ namespace Scrapfall.Saving
         public int boxesSinceLegendary;
     }
 
-    /// <summary>One owned item in the save file.</summary>
     [Serializable]
     public class SavedItem
     {

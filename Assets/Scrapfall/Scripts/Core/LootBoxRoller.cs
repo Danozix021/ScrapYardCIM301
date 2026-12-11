@@ -4,39 +4,22 @@ using UnityEngine;
 
 namespace Scrapfall.Core
 {
-    /// <summary>
-    /// The maths of opening a loot box. A plain C# class (not a MonoBehaviour):
-    /// it changes NOTHING by itself - no currency, no inventory, no save.
-    /// You give it a DropTable and the pity counters, it gives back a result.
-    ///
-    /// That's why both the real shop AND the testing tool can use it:
-    /// the shop applies the result to the player, the tester just counts it.
-    ///
-    /// Roll order:
-    ///   1. Pity check (if on): force Legendary, or force Epic-or-better.
-    ///   2. Otherwise a normal weighted roll on the rarity chances.
-    ///   3. Pick a random item of that rarity (every item of a rarity is equally likely).
-    /// </summary>
+    // The loot box maths: pity check, then a weighted rarity roll, then a random item of that rarity.
+    // It doesn't change anything itself, so the shop and the roll simulator can both use it.
     public class LootBoxRoller
     {
         private readonly System.Random random;
 
-        /// <summary>Random results every time (used by the shop).</summary>
         public LootBoxRoller()
         {
             random = new System.Random();
         }
 
-        /// <summary>
-        /// Same seed = same sequence of results. Handy for the testing tool,
-        /// so a simulation can be repeated exactly for your documentation.
-        /// </summary>
         public LootBoxRoller(int seed)
         {
             random = new System.Random(seed);
         }
 
-        /// <summary>Rolls one box. Does not change the pity counters - see AdvancePity.</summary>
         public RollResult Roll(DropTable table, PityCounters pity)
         {
             RollResult result = new RollResult();
@@ -78,12 +61,6 @@ namespace Scrapfall.Core
             return result;
         }
 
-        /// <summary>
-        /// Returns the pity counters AFTER a box gave 'rolled' rarity.
-        /// Getting Epic-or-better resets the Epic counter, getting Legendary resets the Legendary counter;
-        /// otherwise they go up by 1. Counters keep counting even when pity is off,
-        /// so turning pity on later works straight away.
-        /// </summary>
         public static PityCounters AdvancePity(PityCounters pity, RarityData rolled, DropTable table)
         {
             if (rolled == null || table == null)
@@ -104,14 +81,6 @@ namespace Scrapfall.Core
             return pity;
         }
 
-        /// <summary>
-        /// Weighted random pick of a rarity.
-        /// If 'minimum' is set, only rarities of that tier or higher can come out (used by pity).
-        ///
-        /// How a weighted roll works: line the weights up end to end
-        /// (Common 0-60, Rare 60-87, Epic 87-97, Legendary 97-100), pick a random
-        /// point between 0 and the total, and see whose section it lands in.
-        /// </summary>
         private RarityData RollRarity(DropTable table, RarityData minimum)
         {
             float total = 0f;

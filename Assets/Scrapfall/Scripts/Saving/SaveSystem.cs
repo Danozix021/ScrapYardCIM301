@@ -8,19 +8,8 @@ using UnityEngine.Events;
 
 namespace Scrapfall.Saving
 {
-    /// <summary>
-    /// Saves and loads the player's progress as a JSON file.
-    ///
-    /// - On Awake it LOADS the file into the Wallet, Inventory and LootBoxState assets.
-    /// - It listens to their OnChanged events. Any change marks the save as "dirty",
-    ///   and the file is written once at the end of that frame (LateUpdate), so buying
-    ///   one box (which changes 3 things) only writes the file once.
-    /// - Put one SaveSystem in EVERY scene. Because every change is saved right away,
-    ///   loading again in the next scene always gives the same, up-to-date values.
-    ///
-    /// DefaultExecutionOrder(-100) makes this Awake run before other scripts' Awake/Start,
-    /// so they already see loaded values.
-    /// </summary>
+    // Loads the save into the Wallet, Inventory and LootBoxState, and saves whenever they change.
+    // Put one in every scene. Order -100 so it loads before other scripts' Awake.
     [DefaultExecutionOrder(-100)]
     [AddComponentMenu("Scrapfall/Saving/Save System")]
     public class SaveSystem : MonoBehaviour
@@ -31,21 +20,15 @@ namespace Scrapfall.Saving
         [SerializeField] private LootBoxState boxState;
 
         [Header("File")]
-        [Tooltip("File name inside Application.persistentDataPath. Right-click this component > 'Log Save File Path' to find it.")]
         [SerializeField] private string fileName = "scrapfall_save.json";
-
-        [Tooltip("Write the JSON with line breaks so it's easy to read in a text editor.")]
         [SerializeField] private bool prettyPrint = true;
 
         [Header("Debug")]
-        [Tooltip("Print a Console message on every load/save.")]
         [SerializeField] private bool logSaveAndLoad = true;
 
         [Header("Events")]
-        [Tooltip("Invoked after Reset Save (e.g. to close popups).")]
         [SerializeField] private UnityEvent onSaveReset = new UnityEvent();
 
-        /// <summary>Code event fired after Reset Save.</summary>
         public event Action SaveReset;
 
         // True while we're pushing loaded values into the assets, so their
@@ -103,7 +86,6 @@ namespace Scrapfall.Saving
 
         // ------------------------------------------------------------------ Public API
 
-        /// <summary>Reads the save file and puts the values into the shared assets.</summary>
         public void Load()
         {
             if (!HasAllReferences())
@@ -137,7 +119,6 @@ namespace Scrapfall.Saving
             }
         }
 
-        /// <summary>Writes the current values to the save file right now.</summary>
         public void Save()
         {
             if (!HasAllReferences()) return;
@@ -158,9 +139,6 @@ namespace Scrapfall.Saving
             }
         }
 
-        /// <summary>
-        /// Deletes the save and goes back to starting values. Hook a "Reset Save" button's OnClick to this.
-        /// </summary>
         [ContextMenu("Reset Save")]
         public void ResetSave()
         {
@@ -232,7 +210,6 @@ namespace Scrapfall.Saving
             boxState.ResetAll();
         }
 
-        /// <summary>Save file -> shared assets.</summary>
         private void Apply(SaveData data)
         {
             wallet.SetBalances(data.scrap, data.gems);
@@ -262,7 +239,6 @@ namespace Scrapfall.Saving
             boxState.SetAll(data.scrapBoxPurchases, pity);
         }
 
-        /// <summary>Shared assets -> save file data.</summary>
         private SaveData Capture()
         {
             SaveData data = new SaveData

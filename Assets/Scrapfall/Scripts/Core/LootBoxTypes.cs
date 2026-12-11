@@ -2,10 +2,6 @@ using Scrapfall.Data;
 
 namespace Scrapfall.Core
 {
-    /// <summary>
-    /// The two pity counters. A small struct so the testing tool can keep its
-    /// OWN copy while simulating, without touching the player's real counters.
-    /// </summary>
     [System.Serializable]
     public struct PityCounters
     {
@@ -13,7 +9,6 @@ namespace Scrapfall.Core
         public int boxesSinceLegendary;  // boxes in a row without Legendary
     }
 
-    /// <summary>Result of ONE roll: which rarity, which item, and whether pity forced it.</summary>
     public struct RollResult
     {
         public RarityData Rarity;
@@ -23,10 +18,6 @@ namespace Scrapfall.Core
         public bool IsValid => Rarity != null && Item != null;
     }
 
-    /// <summary>
-    /// Everything that happened when a box was BOUGHT and opened.
-    /// The shop sends this out with its BoxOpened event so the UI can show it.
-    /// </summary>
     public struct BoxOpenResult
     {
         public CurrencyType PaidWith;

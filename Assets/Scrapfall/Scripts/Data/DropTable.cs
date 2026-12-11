@@ -3,27 +3,15 @@ using UnityEngine;
 
 namespace Scrapfall.Data
 {
-    /// <summary>
-    /// One rarity and its chance in this drop table.
-    /// [System.Serializable] lets Unity show it as a row in a list in the Inspector.
-    /// </summary>
     [System.Serializable]
     public class RarityWeight
     {
-        [Tooltip("The rarity this row is about.")]
         public RarityData rarity;
 
-        [Tooltip("Chance of this rarity in %. All rows should add up to 100.")]
-        [Min(0f)] public float weight;
+        [Min(0f)] public float weight; // chance in %, all rows should add up to 100
     }
 
-    /// <summary>
-    /// Everything a loot box needs to know to roll a reward:
-    /// - the chance of each rarity,
-    /// - the list of items that can drop,
-    /// - the optional pity rules.
-    /// It does NOT roll anything itself; the LootBoxRoller (step 2) does that.
-    /// </summary>
+    // Rarity chances, items and pity rules for a loot box.
     [CreateAssetMenu(fileName = "DropTable", menuName = "Scrapfall/Data/Drop Table", order = 3)]
     public class DropTable : ScriptableObject
     {
@@ -33,27 +21,16 @@ namespace Scrapfall.Data
         private const float TotalTolerance = 0.01f;
 
         [Header("Rarity chances (should add up to 100%)")]
-        [Tooltip("One row per rarity. Roll order: rarity first, then a random item of that rarity.")]
         [SerializeField] private List<RarityWeight> rarityWeights = new List<RarityWeight>();
 
         [Header("Items that can drop")]
-        [Tooltip("Every item that can come out of this box. Each one needs a rarity that is in the list above.")]
         [SerializeField] private List<ItemData> items = new List<ItemData>();
 
         [Header("Pity system (optional)")]
-        [Tooltip("If on, the player is guaranteed a good drop after a run of bad luck.")]
         [SerializeField] private bool usePity = false;
-
-        [Tooltip("The lowest rarity that counts as 'Epic or better' (drag your Epic rarity here).")]
         [SerializeField] private RarityData epicPityRarity;
-
-        [Tooltip("After this many boxes in a row WITHOUT Epic-or-better, the next box is guaranteed Epic-or-better.")]
         [SerializeField, Min(1)] private int epicPityThreshold = 10;
-
-        [Tooltip("The rarity guaranteed by the second pity counter (drag your Legendary rarity here).")]
         [SerializeField] private RarityData legendaryPityRarity;
-
-        [Tooltip("After this many boxes in a row WITHOUT Legendary, the next box is guaranteed Legendary.")]
         [SerializeField, Min(1)] private int legendaryPityThreshold = 40;
 
         // Remembers the last console warning so we don't spam the same message
@@ -68,7 +45,6 @@ namespace Scrapfall.Data
         public RarityData LegendaryPityRarity => legendaryPityRarity;
         public int LegendaryPityThreshold => legendaryPityThreshold;
 
-        /// <summary>Sum of all rarity weights (should be 100).</summary>
         public float TotalWeight
         {
             get
@@ -85,11 +61,6 @@ namespace Scrapfall.Data
             }
         }
 
-        /// <summary>
-        /// The real chance of a rarity in %, worked out from the weights.
-        /// Even if the weights don't add to 100, this always gives the true odds,
-        /// which is what the lobby must show to the player.
-        /// </summary>
         public float GetChancePercent(RarityData rarity)
         {
             float total = TotalWeight;
@@ -109,7 +80,6 @@ namespace Scrapfall.Data
             return weight / total * TargetTotal;
         }
 
-        /// <summary>All items in this table that have the given rarity.</summary>
         public List<ItemData> GetItemsOfRarity(RarityData rarity)
         {
             List<ItemData> result = new List<ItemData>();
@@ -123,10 +93,6 @@ namespace Scrapfall.Data
             return result;
         }
 
-        /// <summary>
-        /// Checks the table for setup mistakes and returns a list of readable problems.
-        /// Used by the Inspector warning box and the console warning.
-        /// </summary>
         public List<string> GetValidationProblems()
         {
             List<string> problems = new List<string>();
@@ -198,10 +164,6 @@ namespace Scrapfall.Data
             return problems;
         }
 
-        /// <summary>
-        /// Unity calls OnValidate in the Editor whenever a value changes in the Inspector.
-        /// We use it to print a console warning if the table is set up wrong.
-        /// </summary>
         private void OnValidate()
         {
             List<string> problems = GetValidationProblems();

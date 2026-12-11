@@ -1,11 +1,6 @@
 namespace Scrapfall.Data
 {
-    /// <summary>
-    /// Which ship stat an item changes.
-    /// The item effect script (step 6) reads this to decide what to do with
-    /// the item's value. To add a new kind of item, add a new entry here and
-    /// handle it in the effect script - the ship code itself does not change.
-    /// </summary>
+    // Which ship stat an item changes (used by PlayerStats).
     public enum StatType
     {
         FireRate,       // % faster shooting per level

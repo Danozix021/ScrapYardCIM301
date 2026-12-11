@@ -4,52 +4,27 @@ using UnityEngine;
 
 namespace Scrapfall.LobbyUI
 {
-    /// <summary>
-    /// Writes what came out of the last box into a TMP text YOU place in the Canvas,
-    /// e.g. "NEW! Fire Rate Up (Common) - Level 1/5".
-    /// The rarity name is coloured with that rarity's colour (TMP rich text).
-    ///
-    /// It listens to the LootBoxShop's BoxOpened and PurchaseFailed events,
-    /// so the shop doesn't know this text exists.
-    ///
-    /// Wording uses tags that get replaced:
-    ///   {item} item name, {rarity} coloured rarity name, {level} new level,
-    ///   {max} max level, {refund} Scrap refunded, {pity} the pity tag (or nothing)
-    /// </summary>
+    // Shows what came out of the last box.
+    // Tags you can use in the texts: {item} {rarity} {level} {max} {refund} {pity}
     [AddComponentMenu("Scrapfall/UI/Box Result Text")]
     public class BoxResultText : MonoBehaviour
     {
         [Header("Data")]
-        [Tooltip("The LootBoxShop in this scene (on your Economy object).")]
         [SerializeField] private LootBoxShop shop;
-
-        [Tooltip("Shared Inventory asset - only used to show the max level ({max}).")]
         [SerializeField] private Inventory inventory;
 
         [Header("Your TMP text (drag it in)")]
         [SerializeField] private TMP_Text resultText;
 
         [Header("Wording")]
-        [Tooltip("Shown before the first box is opened.")]
         [SerializeField] private string startMessage = "Buy a box!";
-
-        [Tooltip("First copy of an item.")]
         [SerializeField] private string newItemFormat = "NEW! {item} ({rarity}) - Level {level}/{max}{pity}";
-
-        [Tooltip("Duplicate that levelled the item up.")]
         [SerializeField] private string levelUpFormat = "{item} ({rarity}) - Level up! {level}/{max}{pity}";
-
-        [Tooltip("Duplicate of an item that was already max level.")]
         [SerializeField] private string maxedFormat = "{item} ({rarity}) is MAX level - refunded {refund} Scrap{pity}";
-
-        [Tooltip("Added where {pity} is written, only when pity forced the result.")]
         [SerializeField] private string pityTag = "  [PITY]";
 
         [Header("Failed purchases")]
-        [Tooltip("If on, 'not enough Scrap' etc. is shown in the text.")]
         [SerializeField] private bool showFailures = true;
-
-        [Tooltip("Colour of failure messages.")]
         [SerializeField] private Color failureColor = new Color(1f, 0.4f, 0.4f);
 
         private void OnEnable()

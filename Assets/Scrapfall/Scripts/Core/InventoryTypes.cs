@@ -2,7 +2,6 @@ using Scrapfall.Data;
 
 namespace Scrapfall.Core
 {
-    /// <summary>An item the player owns and its level. Used for the owned-items list and saving.</summary>
     public struct OwnedItem
     {
         public ItemData Item;
@@ -15,7 +14,6 @@ namespace Scrapfall.Core
         }
     }
 
-    /// <summary>What happened when an item was added to the inventory.</summary>
     public enum AddItemOutcome
     {
         NewItem,        // first copy -> level 1
@@ -24,7 +22,6 @@ namespace Scrapfall.Core
         Failed          // no item given (shouldn't happen if data is set up right)
     }
 
-    /// <summary>Full result of adding an item, so the UI can say "NEW!", "Level 3!" or "+25 Scrap".</summary>
     public struct AddItemResult
     {
         public ItemData Item;

@@ -4,33 +4,19 @@ using UnityEngine;
 
 namespace Scrapfall.LobbyUI
 {
-    /// <summary>
-    /// Writes the player's Scrap and Gems into TMP texts that YOU place in the Canvas.
-    /// This script creates nothing on screen - it only changes the .text of the
-    /// texts you drag into its slots.
-    ///
-    /// It listens to the Wallet's OnChanged event, so the numbers update by
-    /// themselves whenever currency changes.
-    /// </summary>
+    // Shows the player's Scrap and Gems.
     [AddComponentMenu("Scrapfall/UI/Currency Display")]
     public class CurrencyDisplay : MonoBehaviour
     {
         [Header("Data")]
-        [Tooltip("The shared Wallet asset.")]
         [SerializeField] private Wallet wallet;
 
         [Header("Your TMP texts (drag them in)")]
-        [Tooltip("TMP text that shows Scrap. Leave empty to not show Scrap.")]
         [SerializeField] private TMP_Text scrapText;
-
-        [Tooltip("TMP text that shows Gems. Leave empty to not show Gems.")]
         [SerializeField] private TMP_Text gemsText;
 
         [Header("Wording")]
-        [Tooltip("{0} = amount. ':N0' adds thousand separators, e.g. 1,000.")]
         [SerializeField] private string scrapFormat = "Scrap: {0:N0}";
-
-        [Tooltip("{0} = amount. ':N0' adds thousand separators, e.g. 1,000.")]
         [SerializeField] private string gemsFormat = "Gems: {0:N0}";
 
         // Start listening when this object is enabled, stop when disabled.

@@ -5,26 +5,13 @@ using UnityEngine.Events;
 
 namespace Scrapfall.Core
 {
-    /// <summary>
-    /// Buying loot boxes. This is the one place where the pieces meet:
-    ///   BoxPricing   -> how much it costs
-    ///   Wallet       -> pay for it
-    ///   LootBoxRoller + DropTable -> what comes out
-    ///   LootBoxState -> price counter + pity counters
-    ///   Inventory    -> give the item (and Scrap refund if maxed)
-    ///
-    /// UI buttons call BuyWithScrap() / BuyWithGems() from their OnClick.
-    /// The result goes out through the BoxOpened event so any UI can show it,
-    /// without the shop knowing about the UI.
-    /// </summary>
+    // Buying loot boxes: gets the price, pays from the Wallet, rolls and gives the item.
+    // The buy buttons call BuyWithScrap() / BuyWithGems().
     [AddComponentMenu("Scrapfall/Core/Loot Box Shop")]
     public class LootBoxShop : MonoBehaviour
     {
         [Header("Data")]
-        [Tooltip("Rarity chances, items and pity rules.")]
         [SerializeField] private DropTable dropTable;
-
-        [Tooltip("Scrap and Gem box prices.")]
         [SerializeField] private BoxPricing pricing;
 
         [Header("Player state (shared assets)")]
@@ -33,26 +20,19 @@ namespace Scrapfall.Core
         [SerializeField] private LootBoxState boxState;
 
         [Header("Debug")]
-        [Tooltip("Print every purchase result to the Console.")]
         [SerializeField] private bool logResults = true;
 
         [Header("Events (optional - e.g. sounds, particles)")]
-        [Tooltip("Invoked after a box is opened successfully.")]
         [SerializeField] private UnityEvent onBoxOpened = new UnityEvent();
-
-        [Tooltip("Invoked when a purchase fails (not enough currency, bad setup).")]
         [SerializeField] private UnityEvent onPurchaseFailed = new UnityEvent();
 
-        /// <summary>Code events: UI scripts subscribe to these to show results.</summary>
         public event Action<BoxOpenResult> BoxOpened;
         public event Action<string> PurchaseFailed;
 
         private LootBoxRoller roller;
 
-        /// <summary>Scrap price of the next box (goes up after every Scrap purchase).</summary>
         public int CurrentScrapPrice => pricing.GetScrapPrice(boxState.ScrapBoxPurchases);
 
-        /// <summary>Gem price (never changes).</summary>
         public int GemPrice => pricing.GemPrice;
 
         public bool CanAffordScrapBox => wallet.CanAfford(CurrencyType.Scrap, CurrentScrapPrice);
