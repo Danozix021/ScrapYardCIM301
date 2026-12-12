@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Scrapfall.LobbyUI
 {
     // Shows what came out of the last box.
-    // Tags you can use in the texts: {item} {rarity} {level} {max} {refund} {pity}
+    // Tags replaced in the texts: {item} {rarity} {level} {max} {refund}
     [AddComponentMenu("Scrapfall/UI/Box Result Text")]
     public class BoxResultText : MonoBehaviour
     {
@@ -13,15 +13,14 @@ namespace Scrapfall.LobbyUI
         [SerializeField] private LootBoxShop shop;
         [SerializeField] private Inventory inventory;
 
-        [Header("Your TMP text (drag it in)")]
+        [Header("UI")]
         [SerializeField] private TMP_Text resultText;
 
         [Header("Wording")]
         [SerializeField] private string startMessage = "Buy a box!";
-        [SerializeField] private string newItemFormat = "NEW! {item} ({rarity}) - Level {level}/{max}{pity}";
-        [SerializeField] private string levelUpFormat = "{item} ({rarity}) - Level up! {level}/{max}{pity}";
-        [SerializeField] private string maxedFormat = "{item} ({rarity}) is MAX level - refunded {refund} Scrap{pity}";
-        [SerializeField] private string pityTag = "  [PITY]";
+        [SerializeField] private string newItemFormat = "NEW! {item} ({rarity}) - Level {level}/{max}";
+        [SerializeField] private string levelUpFormat = "{item} ({rarity}) - Level up! {level}/{max}";
+        [SerializeField] private string maxedFormat = "{item} ({rarity}) is MAX level - refunded {refund} Scrap";
 
         [Header("Failed purchases")]
         [SerializeField] private bool showFailures = true;
@@ -74,8 +73,7 @@ namespace Scrapfall.LobbyUI
                 .Replace("{rarity}", colouredRarity)
                 .Replace("{level}", result.ItemResult.NewLevel.ToString())
                 .Replace("{max}", maxLevel)
-                .Replace("{refund}", result.ItemResult.RefundScrap.ToString())
-                .Replace("{pity}", result.Roll.WasPity ? pityTag : "");
+                .Replace("{refund}", result.ItemResult.RefundScrap.ToString());
 
             SetText(message);
         }

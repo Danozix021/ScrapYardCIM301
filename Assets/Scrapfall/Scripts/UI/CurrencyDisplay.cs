@@ -11,7 +11,6 @@ namespace Scrapfall.LobbyUI
         [Header("Data")]
         [SerializeField] private Wallet wallet;
 
-        [Header("Your TMP texts (drag them in)")]
         [SerializeField] private TMP_Text scrapText;
         [SerializeField] private TMP_Text gemsText;
 

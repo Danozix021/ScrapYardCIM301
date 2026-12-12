@@ -14,10 +14,8 @@ namespace Scrapfall.Saving
         // Owned items + levels
         public List<SavedItem> items = new List<SavedItem>();
 
-        // Loot box history
+        // Scrap boxes bought (drives the Scrap box price)
         public int scrapBoxPurchases;
-        public int boxesSinceEpic;
-        public int boxesSinceLegendary;
     }
 
     [Serializable]

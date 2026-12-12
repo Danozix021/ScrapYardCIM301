@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Scrapfall.Core
 {
-  
     [CreateAssetMenu(fileName = "Inventory", menuName = "Scrapfall/Runtime/Inventory", order = 1)]
     public class Inventory : ScriptableObject
     {
@@ -23,7 +22,6 @@ namespace Scrapfall.Core
 
         public event Action OnChanged;
 
-        public IReadOnlyList<ItemData> AllItems => allItems;
         public int OwnedCount => Levels.Count;
 
         public int MaxLevel
@@ -48,10 +46,6 @@ namespace Scrapfall.Core
             return 0;
         }
 
-        public bool Owns(ItemData item) => GetLevel(item) > 0;
-
-        public bool IsMaxed(ItemData item) => GetLevel(item) >= MaxLevel;
-
         public List<OwnedItem> GetOwnedItems()
         {
             List<OwnedItem> result = new List<OwnedItem>();
@@ -70,7 +64,7 @@ namespace Scrapfall.Core
         {
             if (item == null)
             {
-                return new AddItemResult(null, AddItemOutcome.Failed, 0, 0);
+                return new AddItemResult(AddItemOutcome.Failed, 0, 0);
             }
 
             int currentLevel = GetLevel(item);
@@ -80,7 +74,7 @@ namespace Scrapfall.Core
             if (currentLevel >= maxLevel)
             {
                 int refund = levelSettings != null ? levelSettings.MaxedDuplicateRefund : 0;
-                return new AddItemResult(item, AddItemOutcome.MaxedRefund, currentLevel, refund);
+                return new AddItemResult(AddItemOutcome.MaxedRefund, currentLevel, refund);
             }
 
             int newLevel = currentLevel + 1;
@@ -88,7 +82,7 @@ namespace Scrapfall.Core
             OnChanged?.Invoke();
 
             AddItemOutcome outcome = currentLevel == 0 ? AddItemOutcome.NewItem : AddItemOutcome.LevelledUp;
-            return new AddItemResult(item, outcome, newLevel, 0);
+            return new AddItemResult(outcome, newLevel, 0);
         }
 
         public ItemData FindById(string itemId)
@@ -121,17 +115,6 @@ namespace Scrapfall.Core
         {
             Levels.Clear();
             OnChanged?.Invoke();
-        }
-
-        [ContextMenu("Debug: Log Contents")]
-        private void DebugLogContents()
-        {
-            string text = $"[Inventory] {OwnedCount} item(s) owned:";
-            foreach (OwnedItem owned in GetOwnedItems())
-            {
-                text += $"\n  {owned.Item.DisplayName} - Lv {owned.Level}/{MaxLevel}";
-            }
-            Debug.Log(text, this);
         }
     }
 }

@@ -77,22 +77,5 @@ namespace Scrapfall.Data
         {
             return baseScrapPerKill + extraScrapPerWave * WavesAfterFirst(wave);
         }
-
-        // Scrap from killing every enemy in one wave (before items and enemy multipliers).
-        public int GetScrapForFullWave(int wave)
-        {
-            return GetScrapPerKill(wave) * GetEnemyCount(wave);
-        }
-
-        // Scrap from clearing waves 1 to lastWave (before items and enemy multipliers).
-        public int GetTotalScrapUpToWave(int lastWave)
-        {
-            int total = 0;
-            for (int wave = 1; wave <= lastWave; wave++)
-            {
-                total += GetScrapForFullWave(wave);
-            }
-            return total;
-        }
     }
 }

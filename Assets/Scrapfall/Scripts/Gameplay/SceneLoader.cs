@@ -3,7 +3,8 @@ using UnityEngine.SceneManagement;
 
 namespace Scrapfall.Gameplay
 {
-    // Hook a Button's OnClick to Load(). The scene must be in the Build Profiles scene list.
+    // Loads a scene by name. Load() is called from Button OnClick.
+    // The scene must be in the build scene list.
     public class SceneLoader : MonoBehaviour
     {
         [SerializeField] private string sceneName = "Lobby";

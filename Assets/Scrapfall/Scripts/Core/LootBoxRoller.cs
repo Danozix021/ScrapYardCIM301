@@ -4,23 +4,13 @@ using UnityEngine;
 
 namespace Scrapfall.Core
 {
-    // The loot box maths: pity check, then a weighted rarity roll, then a random item of that rarity.
-    // It doesn't change anything itself, so the shop and the roll simulator can both use it.
+    // The loot box maths: a weighted rarity roll, then a random item of that rarity.
+    // It doesn't change any state itself; the shop applies the result.
     public class LootBoxRoller
     {
-        private readonly System.Random random;
+        private readonly System.Random random = new System.Random();
 
-        public LootBoxRoller()
-        {
-            random = new System.Random();
-        }
-
-        public LootBoxRoller(int seed)
-        {
-            random = new System.Random(seed);
-        }
-
-        public RollResult Roll(DropTable table, PityCounters pity)
+        public RollResult Roll(DropTable table)
         {
             RollResult result = new RollResult();
             if (table == null)
@@ -29,29 +19,7 @@ namespace Scrapfall.Core
                 return result;
             }
 
-            // 1. Pity: Legendary pity is checked first because it's the stronger guarantee.
-            if (table.UsePity)
-            {
-                if (table.LegendaryPityRarity != null && pity.boxesSinceLegendary >= table.LegendaryPityThreshold)
-                {
-                    result.Rarity = RollRarity(table, table.LegendaryPityRarity);
-                    result.WasPity = true;
-                }
-                else if (table.EpicPityRarity != null && pity.boxesSinceEpic >= table.EpicPityThreshold)
-                {
-                    // Rolls between Epic and Legendary using their normal weights (10 vs 3 -> ~77% / ~23%).
-                    result.Rarity = RollRarity(table, table.EpicPityRarity);
-                    result.WasPity = true;
-                }
-            }
-
-            // 2. Normal roll if pity didn't trigger.
-            if (result.Rarity == null)
-            {
-                result.Rarity = RollRarity(table, null);
-            }
-
-            // 3. Random item of that rarity.
+            result.Rarity = RollRarity(table);
             result.Item = PickItem(table, result.Rarity);
 
             if (!result.IsValid)
@@ -61,41 +29,21 @@ namespace Scrapfall.Core
             return result;
         }
 
-        public static PityCounters AdvancePity(PityCounters pity, RarityData rolled, DropTable table)
-        {
-            if (rolled == null || table == null)
-            {
-                return pity;
-            }
-
-            if (table.EpicPityRarity != null)
-            {
-                pity.boxesSinceEpic = rolled.IsAtLeast(table.EpicPityRarity) ? 0 : pity.boxesSinceEpic + 1;
-            }
-
-            if (table.LegendaryPityRarity != null)
-            {
-                pity.boxesSinceLegendary = rolled.IsAtLeast(table.LegendaryPityRarity) ? 0 : pity.boxesSinceLegendary + 1;
-            }
-
-            return pity;
-        }
-
-        private RarityData RollRarity(DropTable table, RarityData minimum)
+        private RarityData RollRarity(DropTable table)
         {
             float total = 0f;
             foreach (RarityWeight row in table.RarityWeights)
             {
-                if (IsEligible(row, minimum))
+                if (IsEligible(row))
                 {
                     total += row.weight;
                 }
             }
 
-            // Nothing to roll between (e.g. all weights 0) -> fall back to the minimum rarity.
+            // Nothing to roll between (e.g. all weights 0).
             if (total <= 0f)
             {
-                return minimum;
+                return null;
             }
 
             double point = random.NextDouble() * total;
@@ -103,7 +51,7 @@ namespace Scrapfall.Core
 
             foreach (RarityWeight row in table.RarityWeights)
             {
-                if (!IsEligible(row, minimum))
+                if (!IsEligible(row))
                 {
                     continue;
                 }
@@ -120,12 +68,9 @@ namespace Scrapfall.Core
             return lastEligible;
         }
 
-        private static bool IsEligible(RarityWeight row, RarityData minimum)
+        private static bool IsEligible(RarityWeight row)
         {
-            return row != null
-                && row.rarity != null
-                && row.weight > 0f
-                && (minimum == null || row.rarity.IsAtLeast(minimum));
+            return row != null && row.rarity != null && row.weight > 0f;
         }
 
         private ItemData PickItem(DropTable table, RarityData rarity)

@@ -5,7 +5,6 @@ using UnityEngine;
 namespace Scrapfall.Gameplay
 {
     // In-game HUD, the "Wave X" banner and the results panel.
-    // Only changes the texts and panels you place in the Canvas yourself.
     public class RunUI : MonoBehaviour
     {
         [SerializeField] private RunManager run;

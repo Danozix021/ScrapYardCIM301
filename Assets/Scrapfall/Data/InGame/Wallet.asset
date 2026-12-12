@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4677f6f04d413c4eb25105e5a2e8c19, type: 3}
   m_Name: Wallet
   m_EditorClassIdentifier: Assembly-CSharp::Scrapfall.Core.Wallet
-  startingScrap: 5000
+  startingScrap: 1000
   startingGems: 500
   debugAddAmount: 1000

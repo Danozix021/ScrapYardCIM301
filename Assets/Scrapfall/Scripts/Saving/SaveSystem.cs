@@ -4,12 +4,11 @@ using System.IO;
 using Scrapfall.Core;
 using Scrapfall.Data;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Scrapfall.Saving
 {
     // Loads the save into the Wallet, Inventory and LootBoxState, and saves whenever they change.
-    // Put one in every scene. Order -100 so it loads before other scripts' Awake.
+    // Each scene has one. Order -100 so it loads before other scripts' Awake.
     [DefaultExecutionOrder(-100)]
     [AddComponentMenu("Scrapfall/Saving/Save System")]
     public class SaveSystem : MonoBehaviour
@@ -25,11 +24,6 @@ namespace Scrapfall.Saving
 
         [Header("Debug")]
         [SerializeField] private bool logSaveAndLoad = true;
-
-        [Header("Events")]
-        [SerializeField] private UnityEvent onSaveReset = new UnityEvent();
-
-        public event Action SaveReset;
 
         // True while we're pushing loaded values into the assets, so their
         // OnChanged events don't trigger a pointless save of what we just loaded.
@@ -139,7 +133,7 @@ namespace Scrapfall.Saving
             }
         }
 
-        [ContextMenu("Reset Save")]
+        // Called from the Lobby's Reset Save button.
         public void ResetSave()
         {
             if (!HasAllReferences()) return;
@@ -156,14 +150,6 @@ namespace Scrapfall.Saving
             Save();
 
             if (logSaveAndLoad) Debug.Log("[SaveSystem] Save reset.", this);
-            SaveReset?.Invoke();
-            onSaveReset.Invoke();
-        }
-
-        [ContextMenu("Log Save File Path")]
-        private void LogSaveFilePath()
-        {
-            Debug.Log($"[SaveSystem] Save file: {SaveFilePath}", this);
         }
 
         // ------------------------------------------------------------------ Helpers
@@ -230,13 +216,7 @@ namespace Scrapfall.Saving
                 }
             }
             inventory.SetAll(owned);
-
-            PityCounters pity = new PityCounters
-            {
-                boxesSinceEpic = data.boxesSinceEpic,
-                boxesSinceLegendary = data.boxesSinceLegendary
-            };
-            boxState.SetAll(data.scrapBoxPurchases, pity);
+            boxState.SetAll(data.scrapBoxPurchases);
         }
 
         private SaveData Capture()
@@ -245,9 +225,7 @@ namespace Scrapfall.Saving
             {
                 scrap = wallet.Scrap,
                 gems = wallet.Gems,
-                scrapBoxPurchases = boxState.ScrapBoxPurchases,
-                boxesSinceEpic = boxState.Pity.boxesSinceEpic,
-                boxesSinceLegendary = boxState.Pity.boxesSinceLegendary
+                scrapBoxPurchases = boxState.ScrapBoxPurchases
             };
 
             foreach (OwnedItem owned in inventory.GetOwnedItems())

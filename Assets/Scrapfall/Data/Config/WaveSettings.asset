@@ -12,6 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a67a8893a3c0d1418e3697a9146df45, type: 3}
   m_Name: WaveSettings
   m_EditorClassIdentifier: Assembly-CSharp::Scrapfall.Data.WaveSettings
-  enemiesPerWave: 10
-  baseScrapPerKill: 3
-  extraScrapPerWave: 1
+  enemiesPerWave: 15
+  extraEnemiesPerWave: 4
+  maxEnemiesPerWave: 120
+  firstSpawnInterval: 0.9
+  spawnIntervalReductionPerWave: 0.05
+  minSpawnInterval: 0.3
+  timeBetweenWaves: 2
+  firstShooterWave: 2
+  shooterChanceAtStart: 0.2
+  shooterChanceIncreasePerWave: 0.05
+  maxShooterChance: 0.5
+  maxShootersAlive: 6
+  healthIncreaseEveryXWaves: 2
+  healthPerStep: 1
+  speedIncreasePerWave: 0.04
+  maxSpeedMultiplier: 2
+  baseScrapPerKill: 4
+  extraScrapPerWave: 2

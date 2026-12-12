@@ -83,15 +83,8 @@ namespace Scrapfall.Core
             }
         }
 
-        // ---- Debug helpers: right-click the asset's header (or the ⋮ menu) in Play mode ----
-
+        // Playtesting helper (Inspector context menu, Play mode).
         [ContextMenu("Debug: Add Scrap")]
         private void DebugAddScrap() => Add(CurrencyType.Scrap, debugAddAmount);
-
-        [ContextMenu("Debug: Add Gems")]
-        private void DebugAddGems() => Add(CurrencyType.Gems, debugAddAmount);
-
-        [ContextMenu("Debug: Log Balances")]
-        private void DebugLogBalances() => Debug.Log($"[Wallet] Scrap: {scrap}  Gems: {gems}", this);
     }
 }

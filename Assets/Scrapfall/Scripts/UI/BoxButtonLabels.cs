@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 namespace Scrapfall.LobbyUI
 {
-    // Writes the price on the two buy buttons and greys them out when you can't afford it.
     [AddComponentMenu("Scrapfall/UI/Box Button Labels")]
     public class BoxButtonLabels : MonoBehaviour
     {
@@ -14,17 +13,22 @@ namespace Scrapfall.LobbyUI
         [SerializeField] private Wallet wallet;
         [SerializeField] private LootBoxState boxState;
 
-        [Header("Scrap box button (drag in)")]
+        [Header("Scrap box button")]
         [SerializeField] private Button scrapButton;
         [SerializeField] private TMP_Text scrapButtonLabel;
 
-        [Header("Gem box button (drag in)")]
+        [Header("Gem box button")]
         [SerializeField] private Button gemButton;
         [SerializeField] private TMP_Text gemButtonLabel;
+
+        [Header("Premium Gem box button")]
+        [SerializeField] private Button premiumButton;
+        [SerializeField] private TMP_Text premiumButtonLabel;
 
         [Header("Wording")]
         [SerializeField] private string scrapLabelFormat = "Buy Box\n{0:N0} Scrap";
         [SerializeField] private string gemLabelFormat = "Buy Box\n{0:N0} Gems";
+        [SerializeField] private string premiumLabelFormat = "Premium Box\n{0:N0} Gems";
 
         [Header("Behaviour")]
         [SerializeField] private bool disableWhenUnaffordable = true;
@@ -37,8 +41,6 @@ namespace Scrapfall.LobbyUI
                 return;
             }
 
-            // Wallet changes when paying or getting a refund; LootBoxState changes when
-            // the Scrap price goes up. Listening to both keeps the labels correct.
             wallet.OnChanged += Refresh;
             boxState.OnChanged += Refresh;
             Refresh();
@@ -54,11 +56,13 @@ namespace Scrapfall.LobbyUI
         {
             if (scrapButtonLabel != null) scrapButtonLabel.text = string.Format(scrapLabelFormat, shop.CurrentScrapPrice);
             if (gemButtonLabel != null) gemButtonLabel.text = string.Format(gemLabelFormat, shop.GemPrice);
+            if (premiumButtonLabel != null) premiumButtonLabel.text = string.Format(premiumLabelFormat, shop.PremiumGemPrice);
 
             if (disableWhenUnaffordable)
             {
                 if (scrapButton != null) scrapButton.interactable = shop.CanAffordScrapBox;
                 if (gemButton != null) gemButton.interactable = shop.CanAffordGemBox;
+                if (premiumButton != null) premiumButton.interactable = shop.CanAffordPremiumBox;
             }
         }
     }

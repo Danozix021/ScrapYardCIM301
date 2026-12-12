@@ -7,10 +7,8 @@ namespace Scrapfall.Data
     public class ItemData : ScriptableObject
     {
         [Header("Identity")]
-        [SerializeField] private string itemId = ""; // saved in the save file: keep it unique and never change it once you have saves
+        [SerializeField] private string itemId = ""; // key in the save file, so it must be unique and stay the same
         [SerializeField] private string displayName = "New Item";
-        [SerializeField, TextArea(2, 4)] private string description = "";
-        [SerializeField] private Sprite icon;
 
         [Header("Rarity")]
         [SerializeField] private RarityData rarity;
@@ -22,11 +20,8 @@ namespace Scrapfall.Data
         // Trim() removes accidental spaces/tabs typed around the ID.
         public string ItemId => itemId == null ? "" : itemId.Trim();
         public string DisplayName => displayName;
-        public string Description => description;
-        public Sprite Icon => icon;
         public RarityData Rarity => rarity;
         public StatType StatType => statType;
-        public float ValuePerLevel => valuePerLevel;
 
         public float GetValueAtLevel(int level)
         {

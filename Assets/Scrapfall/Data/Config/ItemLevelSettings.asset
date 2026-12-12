@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ItemLevelSettings
   m_EditorClassIdentifier: Assembly-CSharp::Scrapfall.Data.ItemLevelSettings
   maxLevel: 5
-  maxedDuplicateRefund: 25
+  maxedDuplicateRefund: 250

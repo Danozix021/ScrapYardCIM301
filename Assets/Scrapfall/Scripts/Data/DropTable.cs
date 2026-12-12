@@ -11,39 +11,26 @@ namespace Scrapfall.Data
         [Min(0f)] public float weight; // chance in %, all rows should add up to 100
     }
 
-    // Rarity chances, items and pity rules for a loot box.
+    // Rarity chances and items for a loot box.
     [CreateAssetMenu(fileName = "DropTable", menuName = "Scrapfall/Data/Drop Table", order = 3)]
     public class DropTable : ScriptableObject
     {
-        // Floats can be slightly off (e.g. 99.99999), so we allow a tiny difference
+        // Floats can be slightly off (e.g. 99.99999), so a tiny difference is allowed
         // before warning that the total is not 100. This is not a balancing value.
         private const float TargetTotal = 100f;
         private const float TotalTolerance = 0.01f;
 
-        [Header("Rarity chances (should add up to 100%)")]
+        [Header("Rarity chances (%)")]
         [SerializeField] private List<RarityWeight> rarityWeights = new List<RarityWeight>();
 
         [Header("Items that can drop")]
         [SerializeField] private List<ItemData> items = new List<ItemData>();
 
-        [Header("Pity system (optional)")]
-        [SerializeField] private bool usePity = false;
-        [SerializeField] private RarityData epicPityRarity;
-        [SerializeField, Min(1)] private int epicPityThreshold = 10;
-        [SerializeField] private RarityData legendaryPityRarity;
-        [SerializeField, Min(1)] private int legendaryPityThreshold = 40;
-
-        // Remembers the last console warning so we don't spam the same message
-        // every time you change a value in the Inspector. Not saved to the asset.
+        // Last logged warning, so OnValidate doesn't repeat the same message
+        // on every Inspector change. Not saved to the asset.
         [System.NonSerialized] private string lastLoggedProblems;
 
         public IReadOnlyList<RarityWeight> RarityWeights => rarityWeights;
-        public IReadOnlyList<ItemData> Items => items;
-        public bool UsePity => usePity;
-        public RarityData EpicPityRarity => epicPityRarity;
-        public int EpicPityThreshold => epicPityThreshold;
-        public RarityData LegendaryPityRarity => legendaryPityRarity;
-        public int LegendaryPityThreshold => legendaryPityThreshold;
 
         public float TotalWeight
         {
@@ -153,12 +140,6 @@ namespace Scrapfall.Data
                 {
                     problems.Add($"Item '{item.name}' has rarity '{item.Rarity.DisplayName}', which is not in this table, so it can never drop.");
                 }
-            }
-
-            // 4. Pity needs both rarities assigned.
-            if (usePity && (epicPityRarity == null || legendaryPityRarity == null))
-            {
-                problems.Add("Pity is ON but Epic Pity Rarity or Legendary Pity Rarity is empty.");
             }
 
             return problems;
