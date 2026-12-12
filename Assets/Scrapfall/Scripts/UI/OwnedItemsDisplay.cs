@@ -8,7 +8,6 @@ namespace Scrapfall.LobbyUI
     {
         [SerializeField] private Inventory inventory;
         [SerializeField] private TMP_Text listText;
-        [SerializeField] private string emptyMessage = "No items yet.\nOpen a box!";
 
         private void OnEnable()
         {
@@ -26,7 +25,6 @@ namespace Scrapfall.LobbyUI
             var owned = inventory.GetOwnedItems();
             if (owned.Count == 0)
             {
-                listText.text = emptyMessage;
                 return;
             }
 

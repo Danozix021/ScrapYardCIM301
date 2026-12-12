@@ -4,11 +4,9 @@ using UnityEngine;
 
 namespace Scrapfall.Gameplay
 {
-    // The ship's stats: base values from the Inspector + bonuses from items.
-    // ItemEffectApplier adds the item bonuses, this script doesn't know about the Inventory.
     public class PlayerStats : MonoBehaviour
     {
-        [Header("Base stats (no items)")]
+        [Header("Base stats")]
         [SerializeField, Min(0f)] private float baseMoveSpeed = 8f;
         [SerializeField, Min(0.1f)] private float baseShotsPerSecond = 4f;
         [SerializeField, Min(1)] private int baseDamage = 1;
@@ -37,12 +35,10 @@ namespace Scrapfall.Gameplay
             return Mathf.RoundToInt(GetBonus(stat));
         }
 
-        // Percent stats: a bonus of 10 means +10%.
         public float MoveSpeed => baseMoveSpeed * (1f + GetBonus(StatType.MoveSpeed) / 100f);
         public float ShotsPerSecond => baseShotsPerSecond * (1f + GetBonus(StatType.FireRate) / 100f);
         public float ScrapMultiplier => 1f + GetBonus(StatType.ScrapGain) / 100f;
 
-        // Whole number stats: a bonus of 1 means +1.
         public int Damage => baseDamage + GetWholeBonus(StatType.Damage);
         public int Lives => baseLives + GetWholeBonus(StatType.ExtraLife);
         public int ShieldHitsPerWave => baseShieldHits + GetWholeBonus(StatType.Shield);
