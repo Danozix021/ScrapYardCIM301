@@ -595,9 +595,6 @@ MonoBehaviour:
   fileName: scrapfall_save.json
   prettyPrint: 1
   logSaveAndLoad: 1
-  onSaveReset:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!4 &79541156
 Transform:
   m_ObjectHideFlags: 0
@@ -2161,7 +2158,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3323,11 +3320,9 @@ MonoBehaviour:
   shop: {fileID: 79541154}
   inventory: {fileID: 11400000, guid: 9bc351227e71bc544b84ec2b56d9b7f9, type: 2}
   resultText: {fileID: 745859491}
-  startMessage: Buy a box!
   newItemFormat: NEW! {item} ({rarity}) - Level {level}/{max}
   levelUpFormat: '{item} ({rarity}) - Level up! {level}/{max}'
   maxedFormat: '{item} ({rarity}) is MAX level - refunded {refund} Scrap{pity}'
-  pityTag: '  [PITY]'
   showFailures: 1
   failureColor: {r: 1, g: 0.4, b: 0.4, a: 1}
 --- !u!114 &1133980178

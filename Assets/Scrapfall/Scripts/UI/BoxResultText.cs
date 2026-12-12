@@ -17,7 +17,6 @@ namespace Scrapfall.LobbyUI
         [SerializeField] private TMP_Text resultText;
 
         [Header("Wording")]
-        [SerializeField] private string startMessage = "Buy a box!";
         [SerializeField] private string newItemFormat = "NEW! {item} ({rarity}) - Level {level}/{max}";
         [SerializeField] private string levelUpFormat = "{item} ({rarity}) - Level up! {level}/{max}";
         [SerializeField] private string maxedFormat = "{item} ({rarity}) is MAX level - refunded {refund} Scrap";
@@ -44,11 +43,6 @@ namespace Scrapfall.LobbyUI
                 shop.BoxOpened -= ShowResult;
                 shop.PurchaseFailed -= ShowFailure;
             }
-        }
-
-        private void Start()
-        {
-            SetText(startMessage);
         }
 
         private void ShowResult(BoxOpenResult result)
